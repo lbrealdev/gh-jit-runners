@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: GitHub Actions runner upstream
+    url: https://github.com/actions/runner
+    about: Bugs in the runner itself, or runner release notes
