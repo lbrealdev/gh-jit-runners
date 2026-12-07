@@ -1,0 +1,8 @@
+# Local/live configuration — never commit real values
+*.env
+!*.env.example
+!*.env.instance.example
+
+# OS/editor noise
+.DS_Store
+*.swp
