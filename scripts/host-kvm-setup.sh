@@ -4,10 +4,9 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 [--add-user [NAME]]" >&2
-  echo "Debian/Ubuntu only. Must run as root." >&2
-  echo "  --add-user [NAME]  add NAME (or SUDO_USER if NAME is omitted) to libvirt and kvm." >&2
-  exit 2
+  echo "Usage: $0 [--add-user [NAME]]"
+  echo "Debian/Ubuntu only. Must run as root."
+  echo "  --add-user [NAME]  add NAME (or SUDO_USER if NAME is omitted) to libvirt and kvm."
 }
 
 require_root() {
@@ -233,10 +232,14 @@ while [[ $# -gt 0 ]]; do
         shift
       fi
       ;;
-    -h | --help) usage ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
     *)
       echo "Unknown argument: $1" >&2
-      usage
+      usage >&2
+      exit 2
       ;;
   esac
 done

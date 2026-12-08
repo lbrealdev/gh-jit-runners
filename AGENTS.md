@@ -26,7 +26,7 @@ examples/                 # Workflow snippets to copy into a consuming repositor
 
 - **English only** in all docs, comments, and commit/PR text.
 - **Zero PII and zero secrets** — placeholders only in anything committed (`my-org`, `<token>`, `192.0.2.0/24`-style documentation IPs). Real values live on the host, never in git.
-- Scripts: `#!/bin/bash`, `set -euo pipefail`, `--help` supported, pass `shellcheck`. Nothing non-executable belongs in `scripts/`.
+- Scripts: `#!/usr/bin/env bash`, `set -euo pipefail`, `--help` supported and exits **0**, pass `shellcheck`. Nothing non-executable belongs in `scripts/`.
 - Keep claims verifiable: mark measured facts with the measurement; mark untested paths as untested.
 
 ## Git

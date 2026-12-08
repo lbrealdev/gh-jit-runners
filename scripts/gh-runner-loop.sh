@@ -48,10 +48,9 @@ REPO_CURSOR=0
 REPO_ONLY=${REPO_ONLY:-}
 
 usage() {
-  echo "Usage: $0 [run|prune]" >&2
-  echo "run (default): pull the runner image, mint a JIT config, run one job, repeat." >&2
-  echo "prune: docker system prune, and empty the caches when they exceed 8 GB." >&2
-  exit 2
+  echo "Usage: $0 [run|prune]"
+  echo "run (default): pull the runner image, mint a JIT config, run one job, repeat."
+  echo "prune: docker system prune, and empty the caches when they exceed 8 GB."
 }
 
 need_cmd() {
@@ -380,9 +379,13 @@ prune() {
 case "${1:-run}" in
   run) run_loop ;;
   prune) prune ;;
-  -h | --help) usage ;;
+  -h | --help)
+    usage
+    exit 0
+    ;;
   *)
     echo "Unknown argument: $1" >&2
-    usage
+    usage >&2
+    exit 2
     ;;
 esac

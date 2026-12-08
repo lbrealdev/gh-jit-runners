@@ -19,19 +19,18 @@ SELF=$(readlink -f -- "$0")
 PRIVATE_V4="10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16"
 
 usage() {
-  echo "Usage: $0 --lan-cidr CIDR [--bridge NAME] [--gateway IP]" >&2
-  echo "       $0 --remove" >&2
-  echo "Must run as root. Example CIDR (documentation range only): 192.0.2.0/24" >&2
-  echo "  --lan-cidr CIDR    IPv4 prefix the guest must not reach (required unless --remove)" >&2
-  echo "  --bridge NAME      libvirt bridge (default: ${DEFAULT_BRIDGE})" >&2
-  echo "  --gateway IP       libvirt bridge address, kept reachable for DHCP/DNS" >&2
-  echo "                     (default: ${DEFAULT_GATEWAY})" >&2
-  echo "  --print-only       print the nft ruleset and exit without applying" >&2
-  echo "  --persist          install a systemd unit that reapplies the table at boot" >&2
-  echo "  --remove           delete table ${FAMILY} ${TABLE} and its unit" >&2
-  echo "Do not run nft flush ruleset, and do not enable nftables.service with a" >&2
-  echo "/etc/nftables.conf that starts with it: that wipes libvirt's own rules." >&2
-  exit 2
+  echo "Usage: $0 --lan-cidr CIDR [--bridge NAME] [--gateway IP]"
+  echo "       $0 --remove"
+  echo "Must run as root. Example CIDR (documentation range only): 192.0.2.0/24"
+  echo "  --lan-cidr CIDR    IPv4 prefix the guest must not reach (required unless --remove)"
+  echo "  --bridge NAME      libvirt bridge (default: ${DEFAULT_BRIDGE})"
+  echo "  --gateway IP       libvirt bridge address, kept reachable for DHCP/DNS"
+  echo "                     (default: ${DEFAULT_GATEWAY})"
+  echo "  --print-only       print the nft ruleset and exit without applying"
+  echo "  --persist          install a systemd unit that reapplies the table at boot"
+  echo "  --remove           delete table ${FAMILY} ${TABLE} and its unit"
+  echo "Do not run nft flush ruleset, and do not enable nftables.service with a"
+  echo "/etc/nftables.conf that starts with it: that wipes libvirt's own rules."
 }
 
 require_root() {
@@ -213,10 +212,14 @@ while [[ $# -gt 0 ]]; do
       PERSIST=1
       shift
       ;;
-    -h | --help) usage ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
     *)
       echo "Unknown argument: $1" >&2
-      usage
+      usage >&2
+      exit 2
       ;;
   esac
 done
@@ -235,7 +238,8 @@ fi
 
 if [[ -z "$lan_cidr" ]]; then
   echo "--lan-cidr is required (documentation example: 192.0.2.0/24)." >&2
-  usage
+  usage >&2
+  exit 2
 fi
 if ! valid_ipv4_cidr "$lan_cidr"; then
   echo "Invalid --lan-cidr. Use an IPv4 prefix such as 192.0.2.0/24." >&2
