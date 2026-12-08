@@ -1,0 +1,8 @@
+[Unit]
+Description=Prune unused Docker data and an oversized runner-cache volume
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gh-runner-loop.sh prune
