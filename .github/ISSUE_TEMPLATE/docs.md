@@ -1,7 +1,7 @@
 ---
 name: Documentation
 about: Wrong, unclear or missing documentation
-labels: ["docs"]
+labels: ["documentation"]
 ---
 
 ## Page
