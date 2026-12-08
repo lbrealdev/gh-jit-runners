@@ -16,7 +16,7 @@ Reference architecture and deployment guides for **ephemeral, self-hosted GitHub
 README.md                 # What this is, when (not) to use it, quickstart
 LICENSE                   # MIT
 docs/                     # One guide per concern; one deploy path per file
-scripts/                  # Executable bash only (#/bin/bash) — nothing else
+scripts/                  # Executable bash only (#!/usr/bin/env bash) — nothing else
 systemd/                  # Unit files, copied to /etc/systemd/system as-is
 config/                   # Config examples, copied to /etc with real values added on the host
 examples/                 # Workflow snippets to copy into a consuming repository
