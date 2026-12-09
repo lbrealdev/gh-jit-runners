@@ -1,0 +1,6 @@
+# actionlint knows GitHub-hosted labels only. Custom labels used by the
+# self-hosted runner examples/ and tests go here so `actionlint` does not
+# report them as unknown.
+self-hosted-runner:
+  labels:
+    - homelab

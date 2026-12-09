@@ -16,7 +16,7 @@ Reference architecture and deployment guides for **ephemeral, self-hosted GitHub
 README.md                 # What this is, when (not) to use it, quickstart
 LICENSE                   # MIT
 docs/                     # One guide per concern; one deploy path per file
-scripts/                  # Executable bash only (#/bin/bash) — nothing else
+scripts/                  # Executable bash only (#!/usr/bin/env bash) — nothing else
 systemd/                  # Unit files, copied to /etc/systemd/system as-is
 config/                   # Config examples, copied to /etc with real values added on the host
 examples/                 # Workflow snippets to copy into a consuming repository
@@ -26,7 +26,7 @@ examples/                 # Workflow snippets to copy into a consuming repositor
 
 - **English only** in all docs, comments, and commit/PR text.
 - **Zero PII and zero secrets** — placeholders only in anything committed (`my-org`, `<token>`, `192.0.2.0/24`-style documentation IPs). Real values live on the host, never in git.
-- Scripts: `#!/bin/bash`, `set -euo pipefail`, `--help` supported, pass `shellcheck`. Nothing non-executable belongs in `scripts/`.
+- Scripts: `#!/usr/bin/env bash`, `set -euo pipefail`, `--help` supported and exits **0**, pass `shellcheck`. Nothing non-executable belongs in `scripts/`.
 - Keep claims verifiable: mark measured facts with the measurement; mark untested paths as untested.
 
 ## Git

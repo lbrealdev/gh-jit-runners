@@ -1,0 +1,19 @@
+[Unit]
+Description=Ephemeral GitHub Actions runner loop (%i)
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+# A malformed /etc/gh-runner.env must surface instead of looping forever.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/gh-runner.env
+# %i is the repository slug with / replaced by -; the instance file pins it.
+EnvironmentFile=-/etc/gh-runner-%i.env
+ExecStart=/usr/local/sbin/gh-runner-loop.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
